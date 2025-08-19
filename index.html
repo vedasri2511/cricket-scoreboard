@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cricket Scoreboard</title>
+  <title>Cricket Match Scoreboard</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="scoreboard">
-    <h1>Cricket Scoreboard</h1>
+    <h1>Cricket Match Scoreboard</h1>
+    
+    <h2 id="teamName">Batting: Team A</h2>
     <div class="team-score">
       <h2 id="teamScore">0/0</h2>
       <p id="overs">0.0 Overs</p>
     </div>
 
-    <div class="players">
-      <p id="rahul" class="striker">Rahul: 0*</p>
-      <p id="rohit">Rohit: 0</p>
-    </div>
+    <div class="players"></div>
 
     <div class="buttons">
       <h3>Runs</h3>
@@ -29,7 +28,6 @@
 
       <h3>Events</h3>
       <button onclick="wicket()">Wicket</button>
-      <button onclick="wicket()">LBW</button>
       <button onclick="wide()">Wide</button>
       <button onclick="noBall()">No Ball</button>
       <button onclick="freeHit()">Free Hit</button>
@@ -38,8 +36,11 @@
 
       <h3>Controls</h3>
       <button onclick="switchStriker()">Switch Striker</button>
-      <button onclick="resetGame()">Reset</button>
+      <button onclick="endInnings()">End Innings</button>
+      <button onclick="resetGame()">Reset Match</button>
     </div>
+
+    <h2 id="result"></h2>
   </div>
 
   <script src="script.js"></script>

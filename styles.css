@@ -13,7 +13,7 @@ body {
   border-radius: 15px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   text-align: center;
-  width: 350px;
+  width: 380px;
 }
 
 h1 {
@@ -33,10 +33,6 @@ h1 {
 .striker {
   font-weight: bold;
   color: #d00000;
-}
-
-.buttons {
-  margin-top: 15px;
 }
 
 button {
