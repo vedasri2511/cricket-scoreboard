@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Scoreboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scoreboard">
+    <h1>Cricket Scoreboard</h1>
+    <div class="team-score">
+      <h2 id="teamScore">0/0</h2>
+      <p id="overs">0.0 Overs</p>
+    </div>
+
+    <div class="players">
+      <p id="rahul" class="striker">Rahul: 0*</p>
+      <p id="rohit">Rohit: 0</p>
+    </div>
+
+    <div class="buttons">
+      <h3>Runs</h3>
+      <button onclick="addRun(1)">1</button>
+      <button onclick="addRun(2)">2</button>
+      <button onclick="addRun(3)">3</button>
+      <button onclick="addRun(4)">4</button>
+      <button onclick="addRun(6)">6</button>
+
+      <h3>Events</h3>
+      <button onclick="wicket()">Wicket</button>
+      <button onclick="wicket()">LBW</button>
+      <button onclick="wide()">Wide</button>
+      <button onclick="noBall()">No Ball</button>
+      <button onclick="freeHit()">Free Hit</button>
+      <button onclick="bye()">Bye</button>
+      <button onclick="legBye()">Leg Bye</button>
+
+      <h3>Controls</h3>
+      <button onclick="switchStriker()">Switch Striker</button>
+      <button onclick="resetGame()">Reset</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
