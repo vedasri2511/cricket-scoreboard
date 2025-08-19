@@ -14,7 +14,7 @@ let strikerIndex = 0, nonStrikerIndex = 1, nextBatsmanIndex = 2;
 let freeHitNext = false;
 let gameOver = false;
 
-// Initialize team with player objects
+// Initialize team
 function initTeam(team, playerNames) {
   team.players = playerNames.map(name => ({ name, runs: 0, out: false }));
   team.runs = 0;
@@ -23,7 +23,7 @@ function initTeam(team, playerNames) {
   team.balls = 0;
 }
 
-// Reset the match
+// Reset
 function resetGame() {
   initTeam(teams[0], teamAPlayers);
   initTeam(teams[1], teamBPlayers);
@@ -34,15 +34,21 @@ function resetGame() {
   freeHitNext = false;
   gameOver = false;
   document.getElementById("result").textContent = "";
+  document.getElementById("target").textContent = "";
   updateDisplay();
 }
 
-// Update scoreboard display
+// Update scoreboard
 function updateDisplay() {
   let team = teams[battingTeam];
   document.getElementById("teamName").textContent = `Batting: ${team.name}`;
   document.getElementById("teamScore").textContent = `${team.runs}/${team.wickets}`;
   document.getElementById("overs").textContent = `${team.overs}.${team.balls} Overs`;
+
+  if (battingTeam === 1) {
+    document.getElementById("target").textContent = 
+      `Target: ${teams[0].runs + 1}`;
+  }
 
   let playersDiv = document.querySelector(".players");
   playersDiv.innerHTML = "";
@@ -58,7 +64,7 @@ function updateDisplay() {
   });
 }
 
-// Add a legal ball
+// Handle overs/balls
 function addBall() {
   let team = teams[battingTeam];
   team.balls++;
@@ -69,7 +75,16 @@ function addBall() {
   }
 }
 
-// Add runs
+// Check if Team B won
+function checkWinCondition() {
+  if (battingTeam === 1 && teams[1].runs > teams[0].runs) {
+    gameOver = true;
+    document.getElementById("result").textContent = 
+      `🏆 ${teams[1].name} Wins by ${10 - teams[1].wickets} wickets!`;
+  }
+}
+
+// Scoring
 function addRun(runs) {
   if (gameOver) return;
   let team = teams[battingTeam];
@@ -80,6 +95,7 @@ function addRun(runs) {
 
   addBall();
   updateDisplay();
+  checkWinCondition();
 }
 
 // Wicket
@@ -107,6 +123,7 @@ function wicket() {
 
     addBall();
     updateDisplay();
+    checkWinCondition();
   }
 }
 
@@ -115,6 +132,7 @@ function wide() {
   if (gameOver) return;
   teams[battingTeam].runs++;
   updateDisplay();
+  checkWinCondition();
 }
 
 function noBall() {
@@ -123,6 +141,7 @@ function noBall() {
   team.runs++;
   team.players[strikerIndex].runs++;
   updateDisplay();
+  checkWinCondition();
 }
 
 function freeHit() {
@@ -130,6 +149,7 @@ function freeHit() {
   teams[battingTeam].runs++;
   freeHitNext = true;
   updateDisplay();
+  checkWinCondition();
 }
 
 function bye() {
@@ -137,6 +157,7 @@ function bye() {
   teams[battingTeam].runs++;
   addBall();
   updateDisplay();
+  checkWinCondition();
 }
 
 function legBye() {
@@ -144,6 +165,7 @@ function legBye() {
   teams[battingTeam].runs++;
   addBall();
   updateDisplay();
+  checkWinCondition();
 }
 
 // Switch striker
@@ -169,14 +191,13 @@ function endInnings() {
     let result = "";
     if (teams[0].runs > teams[1].runs) {
       result = `🏆 ${teams[0].name} Wins by ${teams[0].runs - teams[1].runs} runs!`;
-    } else if (teams[1].runs > teams[0].runs) {
-      result = `🏆 ${teams[1].name} Wins by ${10 - teams[1].wickets} wickets!`;
-    } else {
+    } else if (teams[1].runs === teams[0].runs) {
       result = "Match Drawn!";
+    } else {
+      result = `🏆 ${teams[1].name} Wins by ${10 - teams[1].wickets} wickets!`;
     }
     document.getElementById("result").textContent = result;
   }
 }
 
-// Start match
 resetGame();
